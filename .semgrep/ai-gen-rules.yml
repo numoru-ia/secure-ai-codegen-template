@@ -1,0 +1,38 @@
+rules:
+  - id: hardcoded-api-key
+    pattern-either:
+      - pattern: api_key = "sk-..."
+      - pattern: $KEY = "pk_live_..."
+      - pattern: ANTHROPIC_API_KEY = "sk-ant-..."
+    message: "Secret hardcoded. Usa variables de entorno."
+    severity: ERROR
+    languages: [python, javascript, typescript, go]
+
+  - id: llm-without-timeout
+    pattern-either:
+      - pattern: openai.ChatCompletion.create(...)
+      - pattern: anthropic.messages.create(...)
+    message: "Llamada LLM sin timeout."
+    severity: WARNING
+    languages: [python]
+
+  - id: sql-string-concat
+    pattern-either:
+      - pattern: 'cursor.execute(f"SELECT ... {$VAR} ...")'
+      - pattern: 'conn.Exec("SELECT ... " + $VAR + " ...")'
+    message: "SQL por concatenación; usa parámetros."
+    severity: ERROR
+    languages: [python, go]
+
+  - id: agent-tool-no-idempotency
+    patterns:
+      - pattern: |
+          @tool
+          def $FN(...):
+              ...
+      - pattern-not-inside: |
+          def $FN(..., operation_id, ...):
+              ...
+    message: "Tool sin operation_id; falta idempotencia."
+    severity: WARNING
+    languages: [python]

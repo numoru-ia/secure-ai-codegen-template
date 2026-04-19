@@ -1,0 +1,10 @@
+# Numoru security rules for AI-generated code
+
+1. Never hardcode API keys; use env vars via pydantic settings / viper / dotenv.
+2. Every LLM call must have a timeout <= 30s and retry with backoff.
+3. User input must not be concatenated into system prompts; use delimiters.
+4. Functions with external side effects must accept operation_id: str for idempotency.
+5. SQL must use parameters; never f-string or string concat.
+6. Every public function needs tests; minimum coverage 70%.
+7. Python: never `except: pass`. Go: never ignore err silently.
+8. Logs must not include PII in plaintext; hash email and phone.
