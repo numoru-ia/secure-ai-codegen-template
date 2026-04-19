@@ -1,3 +1,5 @@
+> Read the full article on Numoru: https://numoru.com/en/contributions/vibe-coding-seguro-pipeline-qa
+
 # secure-ai-codegen-template
 
 Pre-commit + CI pipeline template that keeps "vibe coding" safe: Semgrep + Bearer + Trivy + SonarQube + Gitleaks + DSPy test generation + Promptfoo.
